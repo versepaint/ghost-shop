@@ -1,0 +1,17 @@
+{
+  "id": "product-001",
+  "name": "Premium Product",
+  "price": "29.99",
+  "comparePrice": "59.99",
+  "bundlePrice": "34.98",
+  "bundleName": "Premium Bundle",
+  "bundleDescription": "Includes exclusive digital companion",
+  "description": "High-quality product with fast US shipping. Perfect for everyday use.",
+  "videoUrl": "https://cdn.shopify.com/videos/c/o/v/example.mp4",
+  "imageUrl": "https://placehold.co/1200x630/blue/white?text=Product+Image",
+  "reviews": "847",
+  "rating": "4.8",
+  "shipsFrom": "United States",
+  "deliveryTime": "3-5 Business Days",
+  "keywords": "trending, fast shipping, US store"
+}

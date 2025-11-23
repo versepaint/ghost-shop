@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verse Paint | US Fast Shipping</title>
+    <script src="https://js.stripe.com/v3/"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+    <div class="bg-blue-900 text-white text-center py-3 text-sm font-bold">
+        🇺🇸 Fast US Shipping
+    </div>
+    <nav class="bg-white border-b p-4">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-2xl font-bold">VERSE<span class="text-blue-600">PAINT</span></h1>
+        </div>
+    </nav>
+    <main class="max-w-4xl mx-auto my-10 bg-white rounded-lg shadow p-8">
+        <h2 id="product-name" class="text-3xl font-bold mb-4">Loading...</h2>
+        <div class="flex items-baseline mb-6">
+            <span id="price" class="text-4xl font-bold text-blue-600">$0.00</span>
+            <span id="compare-price" class="ml-3 text-xl text-gray-400 line-through">$0.00</span>
+        </div>
+        <p id="description" class="text-gray-600 mb-8"></p>
+        <button id="checkout-btn" class="w-full bg-blue-600 text-white font-bold py-4 rounded-lg hover:bg-blue-700">Secure Checkout</button>
+    </main>
+    <footer class="bg-gray-900 text-gray-400 py-8 text-center text-sm">
+        <p>📞 (640) 444-9592 • ✉️ customersupport@versepaint.com</p>
+    </footer>
+    <script>
+        const stripe = Stripe('pk_test_PLACEHOLDER');
+        let productData = {};
+        fetch('product.json').then(res => res.json()).then(data => {
+            productData = data;
+            document.getElementById('product-name').textContent = data.name;
+            document.getElementById('price').textContent = '$' + data.price;
+            document.getElementById('compare-price').textContent = '$' + data.comparePrice;
+            document.getElementById('description').textContent = data.description;
+        });
+        document.getElementById('checkout-btn').addEventListener('click', async () => {
+            const btn = document.getElementById('checkout-btn');
+            btn.textContent = 'Processing...';
+            try {
+                const response = await fetch('/createCheckoutSession', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({productId: productData.id})
+                });
+                const session = await response.json();
+                await stripe.redirectToCheckout({sessionId: session.id});
+            } catch (error) {
+                btn.textContent = 'Error';
+                setTimeout(() => btn.textContent = 'Secure Checkout', 2000);
+            }
+        });
+    </script>
+</body>
+</html>
